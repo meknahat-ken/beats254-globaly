@@ -20,7 +20,7 @@
 // Not used any more: every PAYSTACK_* variable and AUCTION_PAY_HOURS. Delete them from Netlify.
 
 const crypto = require('crypto');
-const { getStore } = require('@netlify/blobs');
+const { connectLambda, getStore } = require('@netlify/blobs');
 
 const SITE = process.env.SITE_URL;
 const TRIAL_DAYS = 30;
@@ -153,6 +153,7 @@ function payText(p) {
 }
 
 exports.handler = async (event) => {
+  connectLambda(event);
   const q = event.queryStringParameters || {};
   const isGet = event.httpMethod === 'GET';
   const isPost = event.httpMethod === 'POST';
@@ -186,7 +187,8 @@ exports.handler = async (event) => {
     return json(404, { error: 'Not found' });
   } catch (err) {
     console.error(err.message);
-    return json(500, { error: 'Something went wrong. Please try again.' });
+    const detail = isAdmin(event) ? String(err.message).slice(0, 300) : undefined;
+    return json(500, { error: 'Something went wrong. Please try again.', ...(detail ? { detail } : {}) });
   }
 };
 
