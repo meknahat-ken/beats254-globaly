@@ -163,7 +163,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 <p class="msg" id="inviteMsg" role="status" aria-live="polite"></p>
 <p class="meta">No payment today. Tell us how artists pay you (M-Pesa, PayPal or card link), and your 30-day trial starts straight away.</p>
 </div>
-<form id="joinForm" class="join" novalidate>
+<form id="joinForm" class="join" novalidate method="post">
 <label>Producer name<input name="name" autocomplete="name" required></label>
 <label>Stage name (optional)<input name="stage" autocomplete="nickname"></label>
 <label>Email<input name="email" type="email" autocomplete="email" required></label>
@@ -192,6 +192,22 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 </div>
 </footer>
 
+
+<dialog id="buyDialog" aria-labelledby="buyTitle">
+<form id="buyForm" class="buy">
+<div class="hd"><h3 id="buyTitle"></h3><button type="button" class="btn" id="buyClose">Close</button></div>
+<div id="licenseOptions" class="options"></div>
+<div id="payOptions" class="pay-options"></div>
+<label>How you paid<select name="method" id="methodSelect" required></select></label>
+<label>Payment code (M-Pesa code or PayPal transaction ID)<input name="paymentCode" autocomplete="off" required placeholder="QWE1234XYZ"></label>
+<label>Your name<input name="buyerName" autocomplete="name" required></label>
+<label>Email for your download and license<input name="email" type="email" autocomplete="email" required></label>
+<label class="check"><input type="checkbox" name="agree" required> I accept the <a href="terms.html#sales">terms</a> and the license for this beat. I have paid the producer directly.</label>
+<button class="btn primary" type="submit">Send payment code</button>
+<p class="msg" id="buyMsg" role="status" aria-live="polite"></p>
+</form>
+</dialog>
+
 <script>
 const $ = id => document.getElementById(id);
 const API = '/.netlify/functions/api';
@@ -199,6 +215,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const money = n => 'KSh ' + Number(n).toLocaleString('en-KE');
 let beats = [];
 let chosen = null;
+let loadFailed = false;
 
 function fill(sel, key, label) {
   const values = [...new Set(beats.map(b => b[key]).filter(Boolean))].sort();
@@ -231,18 +248,23 @@ function render() {
     (!q || (b.title + ' ' + b.genre + ' ' + b.tags.join(' ')).toLowerCase().includes(q)));
   $('listings').innerHTML = list.length
     ? list.map(row).join('')
-    : '<p class="meta" style="padding:1.2rem 0">' + (beats.length
-        ? 'No beats match. Clear one filter to see more.'
-        : 'No beats are live yet. Beats appear here once producers join and add them.') + '</p>';
+    : '<p class="meta" style="padding:1.2rem 0">' + (loadFailed
+        ? 'Beats could not load just now. Refresh the page in a minute.'
+        : beats.length
+          ? 'No beats match. Clear one filter to see more.'
+          : 'No beats are live yet. Beats appear here once producers join and add them.') + '</p>';
 }
 
 async function load() {
   try {
     const r = await fetch(`${API}?action=beats`);
-    const j = await r.json();
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error('beats ' + r.status);
     beats = j.beats || [];
+    loadFailed = false;
   } catch (err) {
     beats = [];
+    loadFailed = true;
   }
   fill($('genre'), 'genre', 'All genres');
   fill($('key'), 'key', 'Any key');
@@ -314,7 +336,7 @@ $('joinForm').addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.currentTarget, msg = $('joinMsg');
   const data = Object.fromEntries(new FormData(form));
-  data.agree = form.agree.checked;
+  data.agree = form.elements.namedItem('agree').checked;
   data.invite = new URLSearchParams(location.search).get('invite') || '';
   if (!data.name || !data.email || !data.phone) {
     msg.className = 'msg err';
@@ -363,19 +385,5 @@ $('joinForm').addEventListener('submit', async e => {
   }
 })();
 </script>
-<dialog id="buyDialog" aria-labelledby="buyTitle">
-<form id="buyForm" class="buy">
-<div class="hd"><h3 id="buyTitle"></h3><button type="button" class="btn" id="buyClose">Close</button></div>
-<div id="licenseOptions" class="options"></div>
-<div id="payOptions" class="pay-options"></div>
-<label>How you paid<select name="method" id="methodSelect" required></select></label>
-<label>Payment code (M-Pesa code or PayPal transaction ID)<input name="paymentCode" autocomplete="off" required placeholder="QWE1234XYZ"></label>
-<label>Your name<input name="buyerName" autocomplete="name" required></label>
-<label>Email for your download and license<input name="email" type="email" autocomplete="email" required></label>
-<label class="check"><input type="checkbox" name="agree" required> I accept the <a href="terms.html#sales">terms</a> and the license for this beat. I have paid the producer directly.</label>
-<button class="btn primary" type="submit">Send payment code</button>
-<p class="msg" id="buyMsg" role="status" aria-live="polite"></p>
-</form>
-</dialog>
 </body>
 </html>
