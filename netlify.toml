@@ -1,0 +1,8 @@
+[build]
+  publish = "site"
+  functions = "netlify/functions"
+
+# Closes live bids at midnight (Nairobi time) and moves unpaid offers on. Runs every 5 minutes.
+# Scheduled functions only run on published deploys.
+[functions."close-auctions"]
+  schedule = "*/5 * * * *"

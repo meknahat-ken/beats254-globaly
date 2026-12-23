@@ -1,0 +1,7 @@
+{
+  "name": "beats254-global",
+  "private": true,
+  "dependencies": {
+    "@netlify/blobs": "latest"
+  }
+}
