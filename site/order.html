@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pay the producer: BEATS 254 GLOBAL</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#0d0e0c;--panel:#16181a;--rule:#2a2e2b;--paper:#f3f0e8;--slate:#8a929b;--yellow:#f5c518;--alert:#ff8a7a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--ink);color:var(--paper);font:400 1rem/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--yellow)}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding:0 1.25rem}
+h1,h2{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(1.9rem,5vw,2.7rem);margin-top:1.6rem}
+h2{font-size:1.35rem;margin:0 0 .6rem}
+.lede{color:var(--slate);margin:.8rem 0 1.2rem}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:1.15rem 1.25rem;margin-top:1rem}
+.panel p{margin:0 0 .6rem}
+.big{font:400 1.8rem/1.1 "Archivo Black",sans-serif;color:var(--yellow);margin:.3rem 0 .6rem}
+.grid{display:grid;gap:.9rem}
+label{display:grid;gap:.4rem;font-weight:600;font-size:.95rem}
+select,input{width:100%;min-width:0;padding:.7rem .8rem;background:var(--ink);border:1px solid var(--rule);border-radius:2px;color:var(--paper);font:inherit}
+.btn{display:inline-block;padding:.8rem 1.1rem;border:1px solid var(--yellow);border-radius:2px;background:var(--yellow);color:var(--ink);font:600 1rem/1 Archivo,sans-serif;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.msg{min-height:1.4rem;font-weight:600;margin:.5rem 0 0}
+.msg.err{color:var(--alert)}
+.meta{color:var(--slate);font-size:.92rem;margin:.2rem 0 0}
+header{border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:400 1rem/1 "Archivo Black",sans-serif;text-decoration:none;color:var(--paper);display:flex;gap:.4rem;align-items:center}
+.logo .num{background:var(--yellow);color:var(--ink);padding:.25rem .35rem;border-radius:2px}
+footer{padding:2rem 0;color:var(--slate);font-size:.9rem;border-top:1px solid var(--rule);margin-top:3rem}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap bar">
+<a class="logo" href="index.html" aria-label="BEATS 254 GLOBAL home"><span>BEATS</span><span class="num">254</span><span>GLOBAL</span></a>
+</div>
+</header>
+
+<main class="wrap">
+<h1 id="title">Pay the producer</h1>
+<p class="lede" id="intro">Loading your payment details…</p>
+
+<section class="panel" id="details" hidden>
+<h2 id="beatLine"></h2>
+<p class="big" id="amount"></p>
+<p class="meta" id="deadline"></p>
+<div id="options"></div>
+</section>
+
+<section class="panel" id="submitBox" hidden>
+<h2>Enter your payment code</h2>
+<p class="meta">Pay the producer first. Then enter the code from your M-Pesa message, your PayPal receipt or your card receipt. Each code can be used once.</p>
+<form id="payForm" class="grid" style="margin-top:.8rem">
+<label>How you paid<select name="method" id="methodSelect" required></select></label>
+<label>Payment code<input name="paymentCode" autocomplete="off" placeholder="QWE1234XYZ" required></label>
+<button class="btn" type="submit">Send payment code</button>
+<p class="msg" id="payMsg" role="status" aria-live="polite"></p>
+</form>
+</section>
+
+<section class="panel" id="sentBox" hidden>
+<h2>Code received</h2>
+<p id="sentText"></p>
+</section>
+</main>
+
+<footer><div class="wrap">&copy; 2026 BEATS 254 GLOBAL. You pay the producer directly. We never receive or hold this money. Questions: eastlawzrecords@gmail.com</div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const API = '/.netlify/functions/api';
+const token = new URLSearchParams(location.search).get('token');
+const money = n => 'KSh ' + Number(n || 0).toLocaleString('en-KE');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function fail(text) {
+  $('intro').className = 'msg err';
+  $('intro').textContent = text;
+}
+
+function optionsHtml(p) {
+  const parts = [];
+  if (p.mpesa) {
+    const m = p.mpesa;
+    const what = m.kind === 'till' ? 'Till' : m.kind === 'paybill' ? 'Paybill' : 'mobile number';
+    parts.push(`<p><strong>M-Pesa ${what}:</strong> ${esc(m.number)}${m.account ? ', account ' + esc(m.account) : ''}<br><span class="meta">Name on the account: ${esc(m.name)}</span></p>`);
+  }
+  if (p.paypalMe) parts.push(`<p><strong>PayPal:</strong> <a href="${esc(p.paypalMe)}" target="_blank" rel="noopener">${esc(p.paypalMe)}</a></p>`);
+  if (p.cardLink) parts.push(`<p><strong>Card:</strong> <a href="${esc(p.cardLink)}" target="_blank" rel="noopener">pay by card</a></p>`);
+  return parts.join('') || '<p class="meta">The producer has not added payment details yet. Contact eastlawzrecords@gmail.com.</p>';
+}
+
+async function load() {
+  if (!token) return fail('This page needs the link from your email.');
+  const r = await fetch(`${API}?action=order-info&token=${encodeURIComponent(token)}`);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) return fail(j.error || 'This payment link is not valid.');
+  $('intro').textContent = `You won ${j.beatTitle} in the live bid. Pay ${j.producerName} directly, then enter your payment code.`;
+  $('details').hidden = false;
+  $('beatLine').textContent = j.beatTitle;
+  $('amount').textContent = money(j.amount);
+  $('deadline').textContent = j.expiresAt ? `Pay by ${new Date(j.expiresAt).toLocaleString('en-KE')}, Nairobi time.` : '';
+  $('options').innerHTML = optionsHtml(j.payment || {});
+  const methods = [];
+  if (j.payment && j.payment.mpesa) methods.push(['mpesa', 'M-Pesa']);
+  if (j.payment && j.payment.paypalMe) methods.push(['paypal', 'PayPal']);
+  if (j.payment && j.payment.cardLink) methods.push(['card', 'Card']);
+  $('methodSelect').innerHTML = methods.map(([k, t]) => `<option value="${k}">${t}</option>`).join('');
+  if (j.status === 'pending_confirmation' || j.status === 'released') {
+    $('sentBox').hidden = false;
+    $('sentText').textContent = j.status === 'released'
+      ? 'The producer has confirmed your payment. Your WAV link was emailed to you.'
+      : 'Your payment code is with the producer. They will confirm it, and your WAV link will be emailed to you.';
+    $('deadline').textContent = '';
+    return;
+  }
+  if (!j.submittable) {
+    fail('The payment window for this offer has closed.');
+    $('details').hidden = true;
+    return;
+  }
+  $('submitBox').hidden = false;
+}
+
+$('payForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.currentTarget;
+  const btn = f.querySelector('button');
+  btn.disabled = true;
+  $('payMsg').className = 'msg';
+  $('payMsg').textContent = 'Sending…';
+  try {
+    const r = await fetch(`${API}?action=auction-submit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token, method: f.elements.namedItem('method').value, paymentCode: f.elements.namedItem('paymentCode').value })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) {
+      $('submitBox').hidden = true;
+      $('sentBox').hidden = false;
+      $('sentText').textContent = j.message || 'Your payment code is with the producer.';
+    } else {
+      $('payMsg').className = 'msg err';
+      $('payMsg').textContent = j.error || 'Your code was not accepted. Check it and try again.';
+      btn.disabled = false;
+    }
+  } catch (err) {
+    $('payMsg').className = 'msg err';
+    $('payMsg').textContent = 'Your code was not sent. Check your connection and try again.';
+    btn.disabled = false;
+  }
+});
+
+load().catch(() => fail('Could not load this page. Refresh and try again.'));
+</script>
+</body>
+</html>

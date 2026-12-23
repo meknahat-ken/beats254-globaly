@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BEATS 254 GLOBAL: sell your beats</title>
+<meta name="description" content="Sell your beats to artists in Kenya and worldwide. Join free for a 30-day trial, then a one-time KSh 1,300 entry fee to keep selling. A flat KSh 100 site fee on each beat sale. Artists pay you directly. Each sale uses 1 credit (KSh 100) from your prepaid balance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#0d0e0c;--panel:#16181a;--rule:#2a2e2b;--paper:#f3f0e8;--slate:#8a929b;--yellow:#f5c518;--alert:#ff8a7a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--ink);color:var(--paper);font:400 1rem/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+h1,h2{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(2.5rem,8vw,5.4rem);max-width:13ch}
+h2{font-size:clamp(1.8rem,4.5vw,2.8rem);margin-bottom:1.4rem}
+h3{font-size:1.1rem;font-weight:700;line-height:1.3;margin:0}
+section{padding:4.5rem 0;border-top:1px solid var(--rule)}
+.meta{color:var(--slate);font-size:.92rem;margin:.2rem 0 0}
+.lede{color:var(--slate);font-size:1.12rem;max-width:33rem;margin:1.2rem 0 1.8rem}
+.btn{display:inline-block;padding:.85rem 1.2rem;border:1px solid var(--rule);border-radius:2px;background:transparent;color:var(--paper);text-decoration:none;font:600 1rem/1 Archivo,sans-serif;cursor:pointer}
+.btn:hover{border-color:var(--paper)}
+.btn.primary{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.ctas{display:flex;flex-wrap:wrap;gap:.7rem}
+header{border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:68px}
+.logo{display:flex;align-items:center;gap:.45rem;font:400 1.05rem/1 "Archivo Black",sans-serif;text-decoration:none;white-space:nowrap}
+.logo .num{background:var(--yellow);color:var(--ink);padding:.3rem .4rem;border-radius:2px}
+nav.main{display:none;gap:1.5rem}
+nav.main a{text-decoration:none;color:var(--slate)}
+nav.main a:hover{color:var(--paper)}
+.hero{display:grid;gap:2.75rem;padding:3.5rem 0 4.5rem}
+.receipt{border:1px solid var(--rule);background:var(--panel);padding:1.5rem;border-radius:2px;align-self:start}
+.receipt h3{margin-bottom:1rem}
+.line{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px dashed var(--rule)}
+.line.total{border-bottom:0;font-weight:700;font-size:1.1rem;padding-top:1rem}
+.line.total span:last-child{color:var(--yellow)}
+.receipt .meta{margin-top:1rem}
+.ledger{width:100%;border-collapse:collapse}
+.ledger th,.ledger td{text-align:left;padding:1.05rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ledger th{font-weight:700}
+.ledger td.amount{text-align:right;font-weight:700;white-space:nowrap;color:var(--yellow)}
+.ledger td.desc{color:var(--slate)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem;counter-reset:step}
+.steps li{display:grid;grid-template-columns:2.2rem 1fr;gap:.8rem;align-items:start}
+.steps li::before{counter-increment:step;content:counter(step);font:400 1.15rem/1.2 "Archivo Black",sans-serif;color:var(--yellow)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.25rem}
+.filters .q{grid-column:1/-1}
+select,input{width:100%;min-width:0;padding:.75rem .85rem;background:var(--panel);border:1px solid var(--rule);border-radius:2px;color:var(--paper);font:inherit}
+.listing{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--rule)}
+.listing .side{display:grid;justify-items:end;gap:.5rem}
+.price{font-weight:700;white-space:nowrap}
+.tag{display:inline-block;margin-left:.5rem;background:var(--rule);color:var(--paper);font-size:.72rem;font-weight:600;padding:.2rem .45rem;border-radius:2px;vertical-align:middle}
+.split{display:grid;gap:3rem}
+form.join{display:grid;gap:.9rem}
+label{display:grid;gap:.4rem;font-weight:600;font-size:.95rem}
+label.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
+label.check input{width:auto;margin-top:.35rem}
+.msg{min-height:1.6rem;font-weight:600;margin:0}
+.msg.err{color:var(--alert)}
+footer{padding:2.75rem 0 3rem;border-top:1px solid var(--rule);color:var(--slate);font-size:.92rem}
+footer nav{display:flex;flex-wrap:wrap;gap:1.2rem;margin:.9rem 0}
+footer nav a{text-decoration:none}
+footer nav a:hover{color:var(--paper)}
+@media(min-width:760px){nav.main{display:flex}.filters{grid-template-columns:repeat(5,1fr)}.filters .q{grid-column:auto}}
+@media(min-width:900px){.hero{grid-template-columns:1.2fr .8fr;align-items:center}.split{grid-template-columns:1fr 1.1fr;gap:4rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+dialog{background:var(--panel);color:var(--paper);border:1px solid var(--rule);border-radius:2px;width:min(34rem,calc(100% - 2rem));padding:1.25rem}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.buy{display:grid;gap:.85rem}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.options{display:grid;gap:.5rem}
+.opt{display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:center;padding:.7rem;border:1px solid var(--rule);border-radius:2px;cursor:pointer}
+.opt input{width:auto}
+.listing audio{width:100%;margin-top:.6rem}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap bar">
+<a class="logo" href="#top" aria-label="BEATS 254 GLOBAL, home"><span>BEATS</span><span class="num">254</span><span>GLOBAL</span></a>
+<nav class="main" aria-label="Main"><a href="#browse">Browse</a><a href="live-bids.html">Live bids</a><a href="#pricing">Pricing</a><a href="#how">How it works</a></nav>
+<a class="btn primary" href="#join">Join free for 30 days</a>
+</div>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<h1>Sell your beats to artists everywhere.</h1>
+<p class="lede">Join free for 30 days. After the trial, a one-time KSh 1,300 keeps you selling. Artists pay you directly, and each sale uses 1 credit (KSh 100) from your prepaid balance. We never hold the money.</p>
+<div class="ctas">
+<a class="btn primary" href="#join">Join free for 30 days</a>
+<a class="btn" href="#browse">Browse beats</a>
+</div>
+</div>
+<aside class="receipt" aria-labelledby="example">
+<h3 id="example">Example sale</h3>
+<div class="line"><span>Beat license</span><span>KSh 3,000</span></div>
+<div class="line"><span>Site fee, from your credits</span><span>&minus;1 credit</span></div>
+<div class="line total"><span>Artist pays you directly</span><span>KSh 3,000</span></div>
+<p class="meta">The artist pays you directly by M-Pesa, PayPal or card. The fee comes off your prepaid credits.</p>
+</aside>
+</div>
+
+<section id="pricing">
+<div class="wrap">
+<h2>Pricing</h2>
+<table class="ledger">
+<tbody>
+<tr><th scope="row">Free trial, then entry fee</th><td class="desc">30 days free from the day you join. Then KSh 1,300 once to keep selling</td><td class="amount">Free, then KSh 1,300</td></tr>
+<tr><th scope="row">Site fee</th><td class="desc">Flat, on each beat sale made through the site</td><td class="amount">KSh 100</td></tr>
+<tr><th scope="row">Your share</th><td class="desc">Each beat sale, paid to you directly by the artist. The KSh 100 fee comes from your prepaid credits</td><td class="amount">Full price</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="how">
+<div class="wrap">
+<h2>How it works</h2>
+<ol class="steps">
+<li>Pay the entry fee and create your producer profile.</li>
+<li>Upload your beats with your license prices in KSh.</li>
+<li>Artists pay you directly by M-Pesa, PayPal or card, then send their payment code.</li>
+<li>Artists receive their license and files. You receive each sale minus KSh 100.</li>
+</ol>
+</div>
+</section>
+
+<section id="browse">
+<div class="wrap">
+<h2>Browse beats</h2>
+<p class="meta" style="margin:0 0 1.4rem">These sample listings show the layout. Live beats appear when producers join.</p>
+<div class="filters">
+<select id="genre" aria-label="Genre"></select>
+<select id="bpm" aria-label="BPM range">
+<option value="">Any BPM</option>
+<option value="0-90">Under 90</option>
+<option value="90-120">90 to 120</option>
+<option value="121-999">Over 120</option>
+</select>
+<select id="key" aria-label="Key"></select>
+<select id="mood" aria-label="Mood"></select>
+<input class="q" id="q" type="search" placeholder="Search titles or genres" aria-label="Search titles or genres">
+</div>
+<div id="listings"></div>
+</div>
+</section>
+
+<section id="join">
+<div class="wrap split">
+<div>
+<h2>Join as a producer</h2>
+<p class="lede" style="margin-top:0">Join free for 30 days. After the trial, a one-time KSh 1,300 activation keeps you selling. Artists pay you directly. Each sale uses 1 credit (KSh 100) from your prepaid balance.</p>
+<p class="msg" id="inviteMsg" role="status" aria-live="polite"></p>
+<p class="meta">No payment today. Tell us how artists pay you (M-Pesa, PayPal or card link), and your 30-day trial starts straight away.</p>
+</div>
+<form id="joinForm" class="join" novalidate>
+<label>Producer name<input name="name" autocomplete="name" required></label>
+<label>Stage name (optional)<input name="stage" autocomplete="nickname"></label>
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Phone number<input name="phone" inputmode="tel" placeholder="0712 345 678" required></label>
+<label>How artists pay you: M-Pesa type<select name="mpesaKind"><option value="">No M-Pesa</option><option value="till">Till (Buy Goods)</option><option value="paybill">Paybill</option><option value="number">Mobile number</option></select></label>
+<label>Till, Paybill or mobile number<input name="mpesaNumber" inputmode="numeric" placeholder="123456 or 0712345678"></label>
+<label>Paybill account (optional)<input name="mpesaAccount" placeholder="Account name"></label>
+<label>Name on the M-Pesa account<input name="mpesaName" autocomplete="name" placeholder="G STAR"></label>
+<label>PayPal.me link (optional)<input name="paypalMe" type="url" placeholder="https://paypal.me/yourname"></label>
+<label>Card payment link (optional)<input name="cardLink" type="url" placeholder="https://"></label>
+<p class="meta">Give at least one way to pay. Artists pay you directly. BEATS 254 GLOBAL never holds the money.</p>
+<label>Portfolio link (optional)<input name="portfolio" type="url" placeholder="https://"></label>
+<label class="check"><input type="checkbox" name="agree" required> I agree to the <a href="terms.html#producers">platform terms</a> and to the <a href="terms.html#licenses">licensing rules</a> for my beats.</label>
+<button class="btn primary" type="submit">Join free for 30 days</button>
+<p class="msg" id="joinMsg" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<a class="logo" href="#top"><span>BEATS</span><span class="num">254</span><span>GLOBAL</span></a>
+<nav aria-label="Legal"><a href="dashboard.html">Producer dashboard</a><a href="terms.html">Terms</a><a href="terms.html#privacy">Privacy</a><a href="terms.html#refunds">Refunds</a></nav>
+<p style="margin:0">&copy; 2026 BEATS 254 GLOBAL</p>
+</div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const API = '/.netlify/functions/api';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = n => 'KSh ' + Number(n).toLocaleString('en-KE');
+let beats = [];
+let chosen = null;
+
+function fill(sel, key, label) {
+  const values = [...new Set(beats.map(b => b[key]).filter(Boolean))].sort();
+  sel.innerHTML = `<option value="">${label}</option>` + values.map(v => `<option>${esc(v)}</option>`).join('');
+}
+
+function row(b) {
+  const from = Math.min(...b.licenses.map(l => l.price));
+  return `
+  <article class="listing">
+    <div>
+      <h3>${esc(b.title)}</h3>
+      <p class="meta">${esc(b.genre)}, ${b.bpm} BPM, ${esc(b.key)}, ${esc(b.mood)}. By ${esc(b.producer)}.</p>
+      ${b.preview ? `<audio controls preload="none" src="${esc(b.preview)}"></audio>` : ''}
+    </div>
+    <div class="side">
+      <span class="price">From ${money(from)}</span>
+      <button class="btn primary" data-license="${esc(b.id)}">License</button>
+    </div>
+  </article>`;
+}
+
+function render() {
+  const g = $('genre').value, k = $('key').value, m = $('mood').value;
+  const [lo = 0, hi = 9999] = $('bpm').value.split('-').map(Number);
+  const q = $('q').value.trim().toLowerCase();
+  const list = beats.filter(b =>
+    (!g || b.genre === g) && (!k || b.key === k) && (!m || b.mood === m) &&
+    b.bpm >= lo && b.bpm <= hi &&
+    (!q || (b.title + ' ' + b.genre + ' ' + b.tags.join(' ')).toLowerCase().includes(q)));
+  $('listings').innerHTML = list.length
+    ? list.map(row).join('')
+    : '<p class="meta" style="padding:1.2rem 0">' + (beats.length
+        ? 'No beats match. Clear one filter to see more.'
+        : 'No beats are live yet. Beats appear here once producers join and add them.') + '</p>';
+}
+
+async function load() {
+  try {
+    const r = await fetch(`${API}?action=beats`);
+    const j = await r.json();
+    beats = j.beats || [];
+  } catch (err) {
+    beats = [];
+  }
+  fill($('genre'), 'genre', 'All genres');
+  fill($('key'), 'key', 'Any key');
+  fill($('mood'), 'mood', 'Any mood');
+  render();
+}
+['genre', 'bpm', 'key', 'mood', 'q'].forEach(id => $(id).addEventListener('input', render));
+load();
+
+function openBuy(id) {
+  chosen = beats.find(b => b.id === id);
+  if (!chosen) return;
+  $('buyTitle').textContent = chosen.title;
+  $('licenseOptions').innerHTML = chosen.licenses.map((l, i) =>
+    `<label class="opt"><input type="radio" name="license" value="${esc(l.id)}"${i ? '' : ' checked'}><strong>${esc(l.name)}</strong><span>${money(l.price)}</span></label>`).join('');
+  const pay = chosen.payment || {};
+  const methods = [];
+  const lines = [];
+  if (pay.mpesa) {
+    const m = pay.mpesa;
+    const what = m.kind === 'till' ? 'Till' : m.kind === 'paybill' ? 'Paybill' : 'mobile number';
+    methods.push(['mpesa', 'M-Pesa']);
+    lines.push(`<p><strong>M-Pesa ${what}:</strong> ${esc(m.number)}${m.account ? ', account ' + esc(m.account) : ''}, name ${esc(m.name)}</p>`);
+  }
+  if (pay.paypalMe) {
+    methods.push(['paypal', 'PayPal']);
+    lines.push(`<p><strong>PayPal:</strong> <a href="${esc(pay.paypalMe)}" target="_blank" rel="noopener">${esc(pay.paypalMe)}</a></p>`);
+  }
+  if (pay.cardLink) {
+    methods.push(['card', 'Card']);
+    lines.push(`<p><strong>Card:</strong> <a href="${esc(pay.cardLink)}" target="_blank" rel="noopener">pay by card</a></p>`);
+  }
+  $('payOptions').innerHTML = `<p class="meta">Pay ${esc(chosen.producer)} directly, then enter your payment code below.</p>${lines.join('')}`;
+  $('methodSelect').innerHTML = methods.map(([k, t]) => `<option value="${k}">${t}</option>`).join('');
+  $('buyMsg').textContent = '';
+  $('buyMsg').className = 'msg';
+  $('buyDialog').showModal();
+}
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-license]');
+  if (btn) openBuy(btn.dataset.license);
+});
+$('buyClose').addEventListener('click', () => $('buyDialog').close());
+
+$('buyForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.currentTarget, m = $('buyMsg');
+  const v = n => f.elements.namedItem(n);
+  const lic = f.querySelector('input[name=license]:checked');
+  m.className = 'msg';
+  m.textContent = 'Sending your payment code…';
+  try {
+    const r = await fetch(`${API}?action=submit-order`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ beatId: chosen.id, licenseId: lic ? lic.value : '', email: v('email').value.trim(), name: v('buyerName').value.trim(), method: v('method').value, paymentCode: v('paymentCode').value, agree: v('agree').checked })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) { m.textContent = j.message; v('paymentCode').value = ''; }
+    else { m.className = 'msg err'; m.textContent = j.error || 'Your payment code was not accepted. Try again.'; }
+  } catch (err) {
+    m.className = 'msg err';
+    m.textContent = 'Your payment code was not sent. Check your connection and try again.';
+  }
+});
+
+
+$('joinForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.currentTarget, msg = $('joinMsg');
+  const data = Object.fromEntries(new FormData(form));
+  data.agree = form.agree.checked;
+  data.invite = new URLSearchParams(location.search).get('invite') || '';
+  if (!data.name || !data.email || !data.phone) {
+    msg.className = 'msg err';
+    msg.textContent = 'Add your name, email and phone number to continue.';
+    return;
+  }
+  if (!data.agree) {
+    msg.className = 'msg err';
+    msg.textContent = 'Tick the box to accept the terms.';
+    return;
+  }
+  msg.className = 'msg';
+  msg.textContent = 'Creating your account…';
+  try {
+    const r = await fetch(`${API}?action=join`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const j = await r.json();
+    if (j.session) { localStorage.setItem('b254_session', j.session); location.href = 'dashboard.html'; }
+    else { msg.className = 'msg err'; msg.textContent = j.error || 'Your account could not be created. Try again.'; }
+  } catch (err) {
+    msg.className = 'msg err';
+    msg.textContent = 'Your account could not be created. Check your connection and try again.';
+  }
+});
+(async function prefillInvite() {
+  const token = new URLSearchParams(location.search).get('invite');
+  if (!token) return;
+  const form = document.getElementById('joinForm');
+  const note = document.getElementById('inviteMsg');
+  const set = (n, v) => { const el = form.elements.namedItem(n); if (el && v) el.value = v; };
+  try {
+    const r = await fetch(`${API}?action=invite-info&token=${encodeURIComponent(token)}`);
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || 'That invite link is not valid.');
+    set('stage', j.stage);
+    set('name', j.name);
+    set('email', j.email);
+    note.className = 'msg';
+    note.textContent = 'You have a founder invite. Finish the form below. Your founding producer account is free for good, with no entry fee.';
+  } catch (err) {
+    note.className = 'msg err';
+    note.textContent = err.message || 'That invite link is not valid.';
+  }
+})();
+</script>
+<dialog id="buyDialog" aria-labelledby="buyTitle">
+<form id="buyForm" class="buy">
+<div class="hd"><h3 id="buyTitle"></h3><button type="button" class="btn" id="buyClose">Close</button></div>
+<div id="licenseOptions" class="options"></div>
+<div id="payOptions" class="pay-options"></div>
+<label>How you paid<select name="method" id="methodSelect" required></select></label>
+<label>Payment code (M-Pesa code or PayPal transaction ID)<input name="paymentCode" autocomplete="off" required placeholder="QWE1234XYZ"></label>
+<label>Your name<input name="buyerName" autocomplete="name" required></label>
+<label>Email for your download and license<input name="email" type="email" autocomplete="email" required></label>
+<label class="check"><input type="checkbox" name="agree" required> I accept the <a href="terms.html#sales">terms</a> and the license for this beat. I have paid the producer directly.</label>
+<button class="btn primary" type="submit">Send payment code</button>
+<p class="msg" id="buyMsg" role="status" aria-live="polite"></p>
+</form>
+</dialog>
+</body>
+</html>
