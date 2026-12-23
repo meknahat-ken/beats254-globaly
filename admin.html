@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin: BEATS 254 GLOBAL</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#0d0e0c;--panel:#16181a;--rule:#2a2e2b;--paper:#f3f0e8;--slate:#8a929b;--yellow:#f5c518;--alert:#ff8a7a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--ink);color:var(--paper);font:400 1rem/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(1.9rem,5vw,2.8rem);margin-top:1.4rem}
+h2{font-size:clamp(1.3rem,3vw,1.7rem);margin:2.4rem 0 .8rem}
+h3{font-size:1.02rem;font-weight:700}
+.lede,.hint{color:var(--slate);margin:.7rem 0 1.1rem;max-width:44rem}
+.hint{font-size:.92rem}
+.meta{color:var(--slate);font-size:.92rem;margin:.2rem 0 0}
+.msg{min-height:1.4rem;font-weight:600;margin:.4rem 0 0}
+.msg.err{color:var(--alert)}
+.empty{color:var(--slate);padding:1rem 0;margin:0}
+header{border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:64px}
+.logo{font:400 1rem/1 "Archivo Black",sans-serif;text-decoration:none;display:flex;gap:.4rem;align-items:center}
+.logo .num{background:var(--yellow);color:var(--ink);padding:.25rem .35rem;border-radius:2px}
+.tag{color:var(--slate);font-size:.9rem}
+.btn{display:inline-block;padding:.7rem .95rem;border:1px solid var(--rule);border-radius:2px;background:transparent;color:var(--paper);font:600 .92rem/1 Archivo,sans-serif;cursor:pointer}
+.btn.primary{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.btn.ok{border-color:#5fbf7a;color:#5fbf7a}
+.btn.no{border-color:var(--alert);color:var(--alert)}
+input,select{width:100%;min-width:0;padding:.65rem .75rem;background:var(--panel);border:1px solid var(--rule);border-radius:2px;color:var(--paper);font:inherit}
+label{display:grid;gap:.4rem;font-weight:600;font-size:.93rem}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:500}
+.check input{width:auto;margin-top:.35rem}
+.grid2{display:grid;gap:.9rem}
+.full{grid-column:1/-1}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:1.15rem 1.25rem;margin-top:1.2rem}
+.stack{display:grid;gap:.9rem;max-width:26rem}
+.rows{border-top:1px solid var(--rule)}
+.row{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--rule);flex-wrap:wrap;align-items:center}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:.65rem .5rem .65rem 0;border-bottom:1px solid var(--rule);font-size:.92rem;vertical-align:top}
+th{color:var(--slate);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap}
+footer{padding:2rem 0;color:var(--slate);font-size:.9rem;border-top:1px solid var(--rule);margin-top:3rem}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap bar">
+<a class="logo" href="index.html" aria-label="BEATS 254 GLOBAL home"><span>BEATS</span><span class="num">254</span><span>GLOBAL</span></a>
+<span class="tag">Admin</span>
+</div>
+</header>
+
+<main class="wrap">
+<h1>Admin</h1>
+<p class="lede">Check M-Pesa codes against your M-Pesa statement, then approve or reject them here. Your key is kept in this page only. Close the tab when you are done.</p>
+
+<section class="panel" id="unlock">
+<form id="unlockForm" class="stack">
+<label>Admin key<input type="password" id="adminKey" autocomplete="off" required></label>
+<div class="actions"><button class="btn primary" type="submit">Unlock</button></div>
+<p class="msg" id="unlockMsg" role="status" aria-live="polite"></p>
+</form>
+</section>
+
+<div id="console" hidden>
+
+<h2>Payments to approve</h2>
+<p class="hint">Before you approve, find the code in your M-Pesa statement and check the amount. Approving an activation makes the account lifetime. Approving a top-up adds the credits.</p>
+<div class="tablewrap" id="payList"></div>
+<p class="msg" id="payMsg" role="status" aria-live="polite"></p>
+
+<h2>Producers</h2>
+<div class="tablewrap" id="producerList"></div>
+
+<h2>Founder invite links</h2>
+<p class="hint">A founder link opens the join form for one founding producer. Founders are free for good: no trial, no activation fee and no credit charge. A link works once and expires after 60 days.</p>
+<form id="inviteForm" class="grid2">
+<label>Label for your records<input name="label" required placeholder="G STAR, founder"></label>
+<label>Stage name (pre-filled on the form)<input name="stage" placeholder="G STAR"></label>
+<label>Producer name (pre-filled on the form)<input name="name" placeholder="Full name"></label>
+<label>Email (optional, locks the link to this address)<input name="email" type="email" placeholder="name@example.com"></label>
+<div class="full actions"><button class="btn primary" type="submit">Create founder link</button></div>
+<p class="msg full" id="inviteMsg" role="status" aria-live="polite"></p>
+</form>
+<div class="rows" id="inviteList"></div>
+</div>
+</main>
+
+<footer><div class="wrap">&copy; 2026 BEATS 254 GLOBAL</div></footer>
+
+
+
+<script>
+const $ = id => document.getElementById(id);
+const API = '/.netlify/functions/api';
+let KEY = '';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = n => 'KSh ' + Number(n || 0).toLocaleString('en-KE');
+const day = t => (t ? new Date(t).toLocaleDateString('en-KE') : '-');
+const when = t => (t ? new Date(t).toLocaleString('en-KE') : '-');
+
+async function api(action, { method = 'GET', body } = {}) {
+  const r = await fetch(`${API}?action=${action}`, {
+    method,
+    headers: { 'Content-Type': 'application/json', 'x-admin-key': KEY },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const data = await r.json().catch(() => ({}));
+  return { ok: r.ok, status: r.status, data };
+}
+
+function state(p) {
+  const now = Date.now();
+  if (p.founder) return 'Founder: free for good';
+  if (p.trialEndsAt && now < p.trialEndsAt) return `Trial, ends ${day(p.trialEndsAt)}`;
+  if (p.lifetime && (p.credits || 0) > 0) return 'Active';
+  if (p.lifetime) return 'Activated, needs credits';
+  return 'Trial ended, not activated';
+}
+
+function renderPayments(list) {
+  $('payList').innerHTML = list.length ? `<table>
+    <thead><tr><th>Reported</th><th>Producer</th><th>For</th><th class="num">Amount</th><th>M-Pesa code</th><th>Producer now</th><th></th></tr></thead>
+    <tbody>${list.map(p => `<tr>
+      <td>${when(p.createdAt)}</td>
+      <td>${esc(p.producer)}<br><span class="meta">${esc(p.producerEmail)}</span></td>
+      <td>${p.kind === 'activation' ? 'Activation' : p.credits + ' credits'}</td>
+      <td class="num">${money(p.amountKES)}</td>
+      <td><strong>${esc(p.mpesaCode)}</strong></td>
+      <td>${p.lifetime ? 'Activated' : 'Not activated'}, balance ${p.producerCredits} credits</td>
+      <td><div class="actions">
+        <button class="btn ok" type="button" data-id="${esc(p.id)}" data-decision="approve">Approve</button>
+        <button class="btn no" type="button" data-id="${esc(p.id)}" data-decision="reject">Reject</button>
+      </div></td>
+    </tr>`).join('')}</tbody>
+  </table>` : '<p class="empty">Nothing waiting for approval.</p>';
+}
+
+function renderProducers(list) {
+  $('producerList').innerHTML = list.length ? `<table>
+    <thead><tr><th>Stage or name</th><th>Email</th><th>Joined</th><th>State</th><th class="num">Credits</th><th class="num">Owed</th></tr></thead>
+    <tbody>${list.map(p => `<tr>
+      <td>${esc(p.stage || p.name)}</td>
+      <td>${esc(p.email)}</td>
+      <td>${day(p.joinedAt)}</td>
+      <td>${esc(state(p))}</td>
+      <td class="num">${p.founder ? 'not needed' : (p.credits || 0)}</td>
+      <td class="num">${(p.credits || 0) < 0 ? money(-p.credits * 100) : '-'}</td>
+    </tr>`).join('')}</tbody>
+  </table>` : '<p class="empty">No producers yet.</p>';
+}
+
+function renderInvites(list) {
+  $('inviteList').innerHTML = list.length ? list.map(i => {
+    const used = Boolean(i.usedAt);
+    const expired = !used && i.expiresAt < Date.now();
+    const status = used ? `Used on ${day(i.usedAt)}` : (expired ? 'Expired' : `Unused. Expires ${day(i.expiresAt)}`);
+    return `<article class="row">
+      <div>
+        <h3>${esc(i.label)}</h3>
+        <p class="meta">${esc(i.stage || 'No stage name set')}${i.email ? ' · ' + esc(i.email) : ''}</p>
+        <p class="meta">${status}</p>
+      </div>
+      <div class="actions">${used || expired ? '' : `<button class="btn" type="button" data-copy="${esc(i.link)}">Copy link</button>`}</div>
+    </article>`;
+  }).join('') : '<p class="empty">No founder links yet. Create one above.</p>';
+}
+
+async function loadAll() {
+  const [pay, prod, inv] = await Promise.all([
+    api('admin-payments'), api('admin-producers'), api('list-invites')
+  ]);
+  if (pay.status === 401) throw new Error('That key did not work.');
+  if (!pay.ok) throw new Error('The server could not load the data (error ' + pay.status + ')' + (pay.data && pay.data.detail ? ': ' + pay.data.detail : '. Try again in a few minutes.'));
+  renderPayments(pay.data.payments);
+  renderProducers(prod.data.producers || []);
+  renderInvites(inv.data.invites || []);
+}
+
+$('unlockForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  KEY = $('adminKey').value.trim();
+  $('unlockMsg').textContent = 'Checking…';
+  try {
+    await loadAll();
+    $('adminKey').value = '';
+    $('unlock').hidden = true;
+    $('console').hidden = false;
+    $('unlockMsg').textContent = '';
+  } catch (err) {
+    KEY = '';
+    $('unlockMsg').className = 'msg err';
+    $('unlockMsg').textContent = err.message || 'That key did not work.';
+  }
+});
+
+$('payList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-decision]');
+  if (!b) return;
+  const r = await api('review-payment', { method: 'POST', body: { id: b.dataset.id, decision: b.dataset.decision } });
+  $('payMsg').className = r.ok ? 'msg' : 'msg err';
+  $('payMsg').textContent = r.ok ? `Payment ${b.dataset.decision === 'approve' ? 'approved' : 'rejected'}. The producer has been emailed.` : (r.data.error || 'Could not update this payment.');
+  await loadAll();
+});
+
+$('inviteForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.currentTarget;
+  const v = n => f.elements.namedItem(n).value.trim();
+  $('inviteMsg').className = 'msg';
+  $('inviteMsg').textContent = 'Creating…';
+  const r = await api('create-invite', { method: 'POST', body: { label: v('label'), stage: v('stage'), name: v('name'), email: v('email') } });
+  if (r.ok) {
+    f.reset();
+    $('inviteMsg').textContent = 'Founder link created. Copy it from the list below.';
+    await loadAll();
+  } else {
+    $('inviteMsg').className = 'msg err';
+    $('inviteMsg').textContent = r.data.error || 'Could not create the link.';
+  }
+});
+
+$('inviteList').addEventListener('click', e => {
+  const b = e.target.closest('[data-copy]');
+  if (b) window.prompt('Copy this founder link:', b.dataset.copy);
+});
+</script>
+</body>
+</html>

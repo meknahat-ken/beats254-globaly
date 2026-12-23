@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live bids: BEATS 254 GLOBAL</title>
+<meta name="description" content="Live bids on beat WAVs. Bids are free. The highest bid at midnight, Nairobi time, wins the WAV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#0d0e0c;--panel:#16181a;--rule:#2a2e2b;--paper:#f3f0e8;--slate:#8a929b;--yellow:#f5c518;--alert:#ff8a7a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--ink);color:var(--paper);font:400 1rem/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(2rem,6vw,3.2rem)}
+h2{font-size:clamp(1.4rem,3.5vw,1.9rem);margin:2.5rem 0 1rem}
+h3{font-size:1.1rem}
+.lede{color:var(--slate);margin:.9rem 0 1.5rem;max-width:38rem}
+.meta{color:var(--slate);font-size:.92rem;margin:.2rem 0 0}
+.hint{color:var(--slate);font-size:.92rem;margin:0}
+.msg{min-height:1.5rem;font-weight:600;margin:0}
+.msg.err{color:var(--alert)}
+.empty{color:var(--slate);padding:1rem 0;margin:0}
+header{border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;min-height:64px;padding:.8rem 0}
+.logo{font:400 1rem/1 "Archivo Black",sans-serif;text-decoration:none;display:flex;gap:.4rem;align-items:center}
+.logo .num{background:var(--yellow);color:var(--ink);padding:.25rem .35rem;border-radius:2px}
+.top{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.95rem}
+.top a{text-decoration:none;color:var(--slate)}
+.top a:hover{color:var(--paper)}
+.btn{display:inline-block;padding:.8rem 1.1rem;border:1px solid var(--rule);border-radius:2px;background:transparent;color:var(--paper);font:600 1rem/1 Archivo,sans-serif;cursor:pointer}
+.btn.primary{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select{width:100%;min-width:0;padding:.7rem .8rem;background:var(--ink);border:1px solid var(--rule);border-radius:2px;color:var(--paper);font:inherit}
+label{display:grid;gap:.4rem;font-weight:600;font-size:.95rem}
+.grid2{display:grid;gap:.9rem}
+.full{grid-column:1/-1}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:1.25rem;margin-top:1.5rem}
+.panel h2{margin-top:0}
+#openList{display:grid;gap:1rem}
+.card{display:grid;gap:1rem;background:var(--panel);border:1px solid var(--rule);padding:1rem}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:2px;background:var(--rule)}
+.big{font:400 1.8rem/1.1 "Archivo Black",sans-serif;color:var(--yellow);margin:.4rem 0 .2rem}
+.count{font-weight:600;margin:.6rem 0 0}
+.recent{list-style:none;padding:0;margin:.7rem 0 0;display:grid;gap:.3rem;font-size:.95rem}
+.recent li{border-top:1px solid var(--rule);padding-top:.3rem}
+.row{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.prices{color:var(--slate);font-size:.95rem}
+footer{padding:2.5rem 0;color:var(--slate);font-size:.9rem;border-top:1px solid var(--rule);margin-top:3rem}
+@media(min-width:760px){
+  .grid2{grid-template-columns:1fr 1fr}
+  #openList{grid-template-columns:1fr 1fr}
+  .card{grid-template-columns:200px 1fr}
+  .card.noimg{grid-template-columns:1fr}
+  .card img{height:100%;min-height:180px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:500}
+.check input{width:auto;margin-top:.35rem}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap bar">
+<a class="logo" href="index.html" aria-label="BEATS 254 GLOBAL home"><span>BEATS</span><span class="num">254</span><span>GLOBAL</span></a>
+<nav class="top" aria-label="Site"><a href="index.html">Beats</a><a href="dashboard.html">Producer dashboard</a></nav>
+</div>
+</header>
+
+<main class="wrap">
+<h1>Live bids</h1>
+<p class="lede">Bids are free, and nothing is charged when you bid. At midnight (Nairobi time) the highest bid wins the WAV. The winner pays the producer directly, then enters the payment code on the link we email. The WAV arrives once the producer confirms the payment.</p>
+
+<section class="panel" aria-labelledby="bidTitle">
+<h2 id="bidTitle">Place a bid</h2>
+<form id="bidForm" class="grid2" novalidate>
+<label class="full">Beat<select name="auction" id="auctionSelect" required></select></label>
+<label>Your name, shown on the bid list<input name="name" autocomplete="nickname" required></label>
+<label>Email, for the payment link if you win<input name="email" type="email" autocomplete="email" required></label>
+<label>Your bid, KSh<input name="amount" id="amount" inputmode="numeric" required></label>
+<p class="hint full" id="minHint"></p>
+<label class="full check"><input type="checkbox" name="agree" required> I understand my bid is binding if I win, and I accept the <a href="terms.html#live-bids">live bid terms</a>.</label>
+<div class="full"><button class="btn primary" type="submit">Place bid</button></div>
+<p class="msg full" id="bidMsg" role="status" aria-live="polite"></p>
+</form>
+</section>
+
+<section aria-labelledby="openTitle">
+<h2 id="openTitle">Open auctions</h2>
+<div id="openList"></div>
+</section>
+
+<section aria-labelledby="closedTitle">
+<h2 id="closedTitle">Recently closed</h2>
+<div id="closedList"></div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">&copy; 2026 BEATS 254 GLOBAL</div>
+</footer>
+
+
+
+<script>
+const $ = id => document.getElementById(id);
+const API = '/.netlify/functions/api';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = n => 'KSh ' + Number(n).toLocaleString('en-KE');
+const clock = at => new Date(at).toLocaleTimeString('en-KE', { timeZone: 'Africa/Nairobi', hour: '2-digit', minute: '2-digit' });
+let data = { open: [], closed: [] };
+
+function countdown(ms) {
+  const s = Math.floor(ms / 1000);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  return `${h}h ${String(m).padStart(2, '0')}m ${String(sec).padStart(2, '0')}s`;
+}
+
+function tick() {
+  const now = Date.now();
+  document.querySelectorAll('[data-ends]').forEach(el => {
+    const ms = Number(el.dataset.ends) - now;
+    el.textContent = ms <= 0 ? 'Closing now' : `Closes at midnight in ${countdown(ms)}`;
+  });
+}
+
+function card(a) {
+  const lead = a.highest != null ? money(a.highest) : money(a.startBid);
+  const recent = a.recent.length
+    ? a.recent.map(x => `<li><strong>${money(x.amount)}</strong> ${esc(x.name)} <span class="meta">${clock(x.at)}</span></li>`).join('')
+    : '<li class="meta">No bids yet</li>';
+  return `<article class="card${a.cover ? '' : ' noimg'}">
+    ${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : ''}
+    <div>
+      <h3>${esc(a.beatTitle)}</h3>
+      <p class="meta">by ${esc(a.producer)}</p>
+      <p class="big">${lead}</p>
+      <p class="meta">${a.highest != null ? 'Highest bid' : 'Opening bid, no bids yet'}. ${a.bidCount} ${a.bidCount === 1 ? 'bid' : 'bids'}. The WAV goes to the top bidder once they pay.</p>
+      <p class="count" data-ends="${a.endsAt}"></p>
+      <ol class="recent">${recent}</ol>
+    </div>
+  </article>`;
+}
+
+function render() {
+  const sel = $('auctionSelect');
+  const ids = data.open.map(a => a.id).join(',');
+  if (sel.dataset.ids !== ids) {
+    const keep = sel.value;
+    sel.innerHTML = data.open.length
+      ? data.open.map(a => `<option value="${esc(a.id)}">${esc(a.beatTitle)}</option>`).join('')
+      : '<option value="">No open auctions right now</option>';
+    sel.dataset.ids = ids;
+    if (data.open.some(a => a.id === keep)) sel.value = keep;
+    $('amount').value = '';
+  }
+  const cur = data.open.find(a => a.id === sel.value);
+  $('bidForm').querySelector('button').disabled = !cur;
+  if (cur) {
+    $('minHint').textContent = `Minimum bid: ${money(cur.minNext)}. Each raise is at least ${money(cur.increment)}.`;
+    if (!$('amount').value) $('amount').value = cur.minNext;
+  } else {
+    $('minHint').textContent = '';
+  }
+  $('openList').innerHTML = data.open.length
+    ? data.open.map(card).join('')
+    : '<p class="empty">No open auctions right now. Check back later.</p>';
+  $('closedList').innerHTML = data.closed.length
+    ? data.closed.map(c => `<article class="row"><div><h3>${esc(c.beatTitle)}</h3><p class="meta">by ${esc(c.producer)}</p></div><div class="prices">${esc(c.result)}</div></article>`).join('')
+    : '<p class="empty">Nothing has closed in the last two days.</p>';
+  tick();
+}
+
+async function refresh() {
+  try {
+    const r = await fetch(`${API}?action=live-bids`);
+    if (r.ok) {
+      data = await r.json();
+      render();
+    }
+  } catch (err) {
+    // Keep the last list on screen and try again on the next refresh.
+  }
+}
+
+$('auctionSelect').addEventListener('change', () => {
+  $('amount').value = '';
+  render();
+});
+
+$('bidForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.currentTarget;
+  const val = n => f.elements.namedItem(n).value.trim();
+  const m = $('bidMsg');
+  m.className = 'msg';
+  m.textContent = 'Placing your bid…';
+  try {
+    const r = await fetch(`${API}?action=bid`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ auctionId: val('auction'), name: val('name'), email: val('email'), amount: Number(val('amount')), agree: f.elements.namedItem('agree').checked })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) {
+      m.textContent = `Your bid of ${money(j.highest)} is the highest right now. If it still leads at midnight, we will email you how to pay the producer.`;
+      $('amount').value = '';
+      await refresh();
+    } else {
+      m.className = 'msg err';
+      m.textContent = j.error || 'Your bid was not placed. Try again.';
+    }
+  } catch (err) {
+    m.className = 'msg err';
+    m.textContent = 'Your bid was not placed. Check your connection and try again.';
+  }
+});
+
+refresh();
+setInterval(refresh, 5000);
+setInterval(tick, 1000);
+</script>
+</body>
+</html>

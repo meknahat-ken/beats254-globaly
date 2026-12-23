@@ -19,7 +19,7 @@ Until you publish, these addresses still show the old placeholder page.
 
 ## Environment variables
 
-Set these in Netlify: Site configuration, then Environment variables. For each one, use the Functions scope and the production context. Mark ADMIN_KEY and RESEND_API_KEY as secret.
+Set these in Netlify: Site configuration, then Environment variables. For each one, choose All scopes, because the Functions-only option is locked on this plan. Use the production context. Mark ADMIN_KEY and RESEND_API_KEY as secret.
 
 | Name | Value |
 | --- | --- |
@@ -30,17 +30,18 @@ Set these in Netlify: Site configuration, then Environment variables. For each o
 | PLATFORM_PAY_NUMBER | 444174 |
 | PLATFORM_PAY_ACCOUNT | 00633 |
 | PLATFORM_PAY_NAME | G STAR |
-| RESEND_API_KEY (secret) | Add when Resend is connected |
-| EMAIL_FROM | Add when Resend is connected, for example `BEATS 254 GLOBAL <hello@your-domain>` |
+| RESEND_API_KEY (secret) | The Resend key itself, which starts with `re_`. Its name in Resend, "BEATS 254 GLOBAL production", is not the value. |
+| EMAIL_FROM | `BEATS 254 GLOBAL <onboarding@resend.dev>` until your domain is verified. After that, use an address on that domain, for example `BEATS 254 GLOBAL <hello@your-domain>` |
 
 Functions read their variables when they are deployed. If you add or change a variable after step 5, run step 5 again.
 
 Do not create a variable named `EASTLAWZRECORDS`. The site doesn't read it.
 
-## Until Resend is connected
+## Until your sending domain is verified
 
-- Buyers and producers are not emailed. The site records each email attempt in the Netlify function log.
-- Resend's test sender `onboarding@resend.dev` only delivers to the address on your Resend account. Use it only for testing.
+- Resend's test sender `onboarding@resend.dev` only delivers to the address on your Resend account. Buyers, producers and founders at any other address won't receive their sign-in links or download emails.
+- Joining signs a producer in straight away. Signing in again on another device needs the emailed link, so it won't work until the domain is verified.
+- If `RESEND_API_KEY` or `EMAIL_FROM` is missing, the function log says "Email not sent". A rejected send is logged as "Email failed".
 
 ## After publishing
 

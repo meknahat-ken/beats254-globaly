@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Producer dashboard: BEATS 254 GLOBAL</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#0d0e0c;--panel:#16181a;--rule:#2a2e2b;--paper:#f3f0e8;--slate:#8a929b;--yellow:#f5c518;--alert:#ff8a7a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--ink);color:var(--paper);font:400 1rem/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(1.8rem,5vw,2.8rem)}
+h2{font-size:clamp(1.3rem,3.2vw,1.7rem);margin:2.4rem 0 .9rem}
+h3{font-size:1.05rem;font-weight:700}
+.formhead{margin:1.6rem 0 .8rem;font-size:1.05rem}
+.lede{color:var(--slate);margin:.7rem 0 1rem;max-width:44rem}
+.meta{color:var(--slate);font-size:.92rem;margin:.2rem 0 0}
+.hint{color:var(--slate);font-size:.92rem;margin:.4rem 0 .9rem}
+.msg{min-height:1.4rem;font-weight:600;margin:.4rem 0 0}
+.msg.err{color:var(--alert)}
+.empty{color:var(--slate);padding:1rem 0;margin:0}
+header{border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:64px}
+.logo{font:400 1rem/1 "Archivo Black",sans-serif;text-decoration:none;display:flex;gap:.4rem;align-items:center}
+.logo .num{background:var(--yellow);color:var(--ink);padding:.25rem .35rem;border-radius:2px}
+.btn{display:inline-block;padding:.75rem 1.05rem;border:1px solid var(--rule);border-radius:2px;background:transparent;color:var(--paper);font:600 .97rem/1 Archivo,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--paper)}
+.btn.primary{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{width:100%;min-width:0;padding:.7rem .8rem;background:var(--panel);border:1px solid var(--rule);border-radius:2px;color:var(--paper);font:inherit}
+label{display:grid;gap:.4rem;font-weight:600;font-size:.95rem}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:500}
+.check input{width:auto;margin-top:.35rem}
+.stack{display:grid;gap:.9rem;max-width:28rem}
+.grid2{display:grid;gap:.9rem}
+.full{grid-column:1/-1}
+.actions{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}
+.bar2{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.8rem}
+.pill{border:1px solid var(--yellow);color:var(--yellow);padding:.35rem .7rem;font-size:.85rem;font-weight:600;border-radius:999px}
+.notice{border:1px solid var(--yellow);background:var(--panel);padding:1rem 1.1rem;margin:1rem 0 0}
+.notice p{margin:0 0 .6rem}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:1.1rem 1.2rem;margin-top:.9rem}
+.rows{border-top:1px solid var(--rule)}
+.row{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.prices{color:var(--slate);font-size:.93rem}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:.7rem .4rem .7rem 0;border-bottom:1px solid var(--rule);font-size:.93rem;vertical-align:top}
+th{color:var(--slate);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap}
+footer{padding:2.2rem 0;color:var(--slate);font-size:.9rem;border-top:1px solid var(--rule);margin-top:3rem}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap bar">
+<a class="logo" href="index.html" aria-label="BEATS 254 GLOBAL home"><span>BEATS</span><span class="num">254</span><span>GLOBAL</span></a>
+<div class="actions"><a class="meta" href="index.html">Back to the beats</a><button class="btn" id="signout" type="button" hidden>Sign out</button></div>
+</div>
+</header>
+
+<main class="wrap">
+
+<section id="signin" hidden>
+<h1>Sign in</h1>
+<p class="lede">Enter the email you joined with. We send a sign-in link that works once.</p>
+<form id="loginForm" class="stack">
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<button class="btn primary" type="submit">Email me a sign-in link</button>
+<p class="msg" id="loginMsg" role="status" aria-live="polite"></p>
+</form>
+</section>
+
+<section id="panel" hidden>
+<div class="bar2">
+<h1 id="hello">Your dashboard</h1>
+<span class="pill" id="state"></span>
+</div>
+<p class="lede" id="summary"></p>
+
+<div class="notice" id="trialBox" hidden></div>
+
+<div class="notice" id="activateBox" hidden>
+<h2 style="margin-top:0">Activate your account: KSh 1,300</h2>
+<p>Pay KSh 1,300 by M-Pesa to <strong id="platformPay1"></strong>. Then enter the M-Pesa transaction code below. We check it against our M-Pesa statement before we approve it.</p>
+<form id="activateForm" class="grid2">
+<label class="full">M-Pesa transaction code<input name="code" autocomplete="off" placeholder="QWE1234XYZ" required></label>
+<div class="full actions"><button class="btn primary" type="submit">Submit activation code</button></div>
+<p class="msg full" id="activateMsg" role="status" aria-live="polite"></p>
+</form>
+</div>
+
+<h2>Credits</h2>
+<div class="panel">
+<p><strong>Balance:</strong> <span id="creditBalance"></span>. Each completed sale uses 1 credit (KSh 100). Credits are bought in advance.</p>
+<p class="hint" id="topupHint"></p>
+<form id="topupForm" class="grid2">
+<label>Amount, KSh (multiples of 100)<input name="amount" inputmode="numeric" placeholder="500" required></label>
+<label>M-Pesa transaction code<input name="code" autocomplete="off" placeholder="QWE1234XYZ" required></label>
+<div class="full actions"><button class="btn primary" type="submit">Submit top-up code</button></div>
+<p class="msg full" id="topupMsg" role="status" aria-live="polite"></p>
+</form>
+</div>
+
+<h2>How artists pay you</h2>
+<p class="hint">Artists pay you directly. We never receive or hold their money. Give at least one way to pay.</p>
+<form id="payForm" class="grid2 panel">
+<label>M-Pesa type<select name="mpesaKind"><option value="">No M-Pesa</option><option value="till">Till (Buy Goods)</option><option value="paybill">Paybill</option><option value="number">Mobile number</option></select></label>
+<label>Till, Paybill or mobile number<input name="mpesaNumber" inputmode="numeric" placeholder="123456 or 0712345678"></label>
+<label>Paybill account (optional)<input name="mpesaAccount" placeholder="Account name"></label>
+<label>Name on the M-Pesa account<input name="mpesaName" autocomplete="name" placeholder="G STAR"></label>
+<label>PayPal.me link (optional)<input name="paypalMe" type="url" placeholder="https://paypal.me/yourname"></label>
+<label>Card payment link (optional)<input name="cardLink" type="url" placeholder="https://"></label>
+<div class="full actions"><button class="btn primary" type="submit">Save payment details</button></div>
+<p class="msg full" id="payMsg" role="status" aria-live="polite"></p>
+</form>
+
+<h2>Payments to confirm</h2>
+<p class="hint">Check each payment on your M-Pesa, PayPal or card record first. Confirming releases the download to the artist and uses 1 credit.</p>
+<div class="rows" id="pendingList"></div>
+<p class="msg" id="ordersMsg" role="status" aria-live="polite"></p>
+
+<h2>Your sales</h2>
+<div class="tablewrap" id="salesList"></div>
+
+<h2>Your beats</h2>
+<div class="rows" id="beatList"></div>
+
+<h2>Add a beat</h2>
+<form id="beatForm" class="grid2">
+<label>Title<input name="title" required></label>
+<label>Genre<input name="genre" placeholder="Amapiano"></label>
+<label>BPM<input name="bpm" inputmode="numeric" placeholder="120"></label>
+<label>Key<input name="key" placeholder="F minor"></label>
+<label>Mood<input name="mood" placeholder="Warm"></label>
+<label>Tags, separated by commas<input name="tags" placeholder="808, dark, melodic"></label>
+<label>Cover image link (https)<input name="cover" type="url" placeholder="https://"></label>
+<label>Preview link (https)<input name="preview" type="url" placeholder="https://"></label>
+<label class="full">Untagged full file link (https). Artists get it only after you confirm their payment.<input name="downloadUrl" type="url" placeholder="https://" required></label>
+<label>Lease price, KSh<input name="lease" inputmode="numeric" placeholder="3000"></label>
+<label>Purchase price, KSh<input name="purchase" inputmode="numeric" placeholder="5000"></label>
+<p class="hint full">Set at least one price. A license is for sale once you upload its PDF below.</p>
+<h3 class="formhead full">Optional live bid on the WAV</h3>
+<label>Opening bid, KSh (empty = no live bid)<input name="auctionStart" inputmode="numeric" placeholder="1500"></label>
+<label>Minimum raise, KSh<input name="auctionStep" inputmode="numeric" placeholder="50"></label>
+<label>Closes at midnight at the end of<input name="auctionDate" type="date"></label>
+<label>WAV file link (https)<input name="auctionWav" type="url" placeholder="https://"></label>
+<div class="full actions"><button class="btn primary" type="submit">Add beat</button></div>
+<p class="msg full" id="beatMsg" role="status" aria-live="polite"></p>
+<p class="msg full" id="uploadNote" role="status"></p>
+</form>
+
+<h2>Licenses</h2>
+<p class="hint">Each license needs its own PDF before it can be sold. Buyers receive the PDF with their download. Changes apply to future sales only.</p>
+<label>Beat<select id="licBeat"></select></label>
+<div class="rows" id="licList"></div>
+<h3 class="formhead">Add or update a license</h3>
+<form id="licForm" class="grid2">
+<input type="hidden" id="licId" value="">
+<label>License name<input id="licName" required placeholder="Lease"></label>
+<label>Price, KSh<input id="licPrice" inputmode="numeric" required placeholder="3000"></label>
+<label class="full">What the buyer may do (shown on the license)<textarea id="licDesc" rows="3" placeholder="Up to 1,000,000 streams. Non-exclusive. Credit the producer."></textarea></label>
+<label class="full">License PDF (required for a new license, optional when updating)<input id="licPdf" type="file" accept="application/pdf"></label>
+<div class="full actions"><button class="btn primary" type="submit">Save license</button><button class="btn" type="button" id="licNew">New license</button></div>
+<p class="msg full" id="licMsg" role="status" aria-live="polite"></p>
+</form>
+
+<h2>Live bids</h2>
+<div class="rows" id="auctionList"></div>
+
+<h2>Platform payments</h2>
+<p class="hint">Activation and credit top-ups you have reported. The admin approves each one after checking it.</p>
+<div class="rows" id="payList"></div>
+</section>
+
+</main>
+
+<footer><div class="wrap">&copy; 2026 BEATS 254 GLOBAL. Payments go directly from artists to producers.</div></footer>
+
+
+
+<script>
+const $ = id => document.getElementById(id);
+const API = '/.netlify/functions/api';
+const KEY = 'b254_session';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = n => 'KSh ' + Number(n || 0).toLocaleString('en-KE');
+const day = t => (t ? new Date(t).toLocaleDateString('en-KE') : '-');
+const session = () => localStorage.getItem(KEY);
+let D = null;
+let beatsCache = [];
+
+function show(view) {
+  $('signin').hidden = view !== 'signin';
+  $('panel').hidden = view !== 'panel';
+  $('signout').hidden = view !== 'panel';
+}
+function say(el, text, bad) { el.className = bad ? 'msg err' : 'msg'; el.textContent = text; }
+function platformText() {
+  const pl = (D && D.platform) || {};
+  if (!pl.number) return 'the platform account (ask us for the details)';
+  return `${pl.name}: ${pl.kind === 'till' ? 'Till' : pl.kind === 'paybill' ? 'Paybill' : 'M-Pesa number'} ${pl.number}${pl.account ? ', account ' + pl.account : ''}`;
+}
+
+async function call(action, { method = 'GET', body, query = '', auth = true } = {}) {
+  const headers = auth ? { 'Content-Type': 'application/json', Authorization: 'Bearer ' + session() } : { 'Content-Type': 'application/json' };
+  const r = await fetch(`${API}?action=${action}${query}`, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  const data = await r.json().catch(() => ({}));
+  return { ok: r.ok, status: r.status, data };
+}
+
+async function exchange(token) {
+  const r = await call('session', { method: 'POST', body: { token }, auth: false });
+  history.replaceState(null, '', location.pathname);
+  if (r.ok && r.data.session) { localStorage.setItem(KEY, r.data.session); return true; }
+  say($('loginMsg'), r.data.error || 'That sign-in link did not work. Enter your email for a new one.', true);
+  return false;
+}
+
+async function loadMe() {
+  const r = await call('me');
+  if (r.status === 401) {
+    localStorage.removeItem(KEY);
+    say($('loginMsg'), 'Your session ended. Enter your email for a new sign-in link.', true);
+    show('signin');
+    return;
+  }
+  if (!r.ok) { say($('loginMsg'), r.data.error || 'Could not load your dashboard.', true); show('signin'); return; }
+  D = r.data;
+  render();
+  show('panel');
+}
+
+function render() {
+  const p = D.producer;
+  $('hello').textContent = `Welcome, ${p.stage || p.name}`;
+  const trialOpen = p.trialEndsAt && Date.now() < p.trialEndsAt;
+  $('state').textContent = p.founder ? 'Founder: free for good'
+    : p.lifetime ? (p.credits > 0 ? 'Active' : 'Needs credits')
+    : (trialOpen ? 'Free trial' : 'Trial ended');
+  $('summary').textContent = `${D.totals.sales} released sales so far. Your share from them: ${money(D.totals.yourShare)}.`;
+  renderTrial(p);
+  $('activateBox').hidden = p.founder || p.lifetime;
+  $('platformPay1').textContent = platformText();
+  renderCredits(p);
+  renderPayForm(p);
+  renderPending(D.pending);
+  renderSales(D.sales);
+  renderBeats(D.beats);
+  renderLicenseBeatOptions();
+  renderAuctions(D.auctions);
+  renderPayments(D.payments);
+  $('beatForm').querySelector('button').disabled = !p.canUpload;
+  $('uploadNote').textContent = p.canUpload ? '' : 'Your free trial has ended. Activate your account above to add beats again.';
+}
+
+function renderTrial(p) {
+  const box = $('trialBox');
+  const lines = [];
+  if (!p.founder && !p.lifetime) {
+    if (p.trialEndsAt && Date.now() < p.trialEndsAt) {
+      lines.push(`<strong>Free trial: ${p.trialDaysLeft} ${p.trialDaysLeft === 1 ? 'day' : 'days'} left</strong> (ends ${day(p.trialEndsAt)}). Sales are open. Each sale uses 1 credit (KSh 100).`);
+    } else {
+      lines.push('<strong>Your free trial has ended.</strong> Your beats are hidden from buyers until you activate your account.');
+    }
+  }
+  if (p.owedKes > 0) {
+    lines.push(`You owe ${money(p.owedKes)} from trial sales (${p.owedKes / 100} credits). Top up at least that many credits before sales can continue.`);
+  }
+  box.innerHTML = lines.map(l => `<p>${l}</p>`).join('');
+  box.hidden = lines.length === 0;
+}
+
+function renderCredits(p) {
+  $('creditBalance').textContent = p.founder ? 'not needed for founder accounts' : `${p.credits} credits (${money(p.credits * 100)})`;
+  $('topupHint').textContent = `Pay ${platformText()} by M-Pesa, then enter the code below. 1 credit = KSh 100.`;
+  $('topupForm').closest('.panel').hidden = p.founder;
+}
+
+function renderPayForm(p) {
+  const f = $('payForm');
+  const m = (p.payment && p.payment.mpesa) || {};
+  f.elements.namedItem('mpesaKind').value = m.kind || '';
+  f.elements.namedItem('mpesaNumber').value = m.number || '';
+  f.elements.namedItem('mpesaAccount').value = m.account || '';
+  f.elements.namedItem('mpesaName').value = m.name || '';
+  f.elements.namedItem('paypalMe').value = (p.payment && p.payment.paypalMe) || '';
+  f.elements.namedItem('cardLink').value = (p.payment && p.payment.cardLink) || '';
+}
+
+function renderPending(list) {
+  $('pendingList').innerHTML = list.length ? list.map(o => `
+    <article class="row">
+      <div>
+        <h3>${esc(o.beat)}, ${esc(o.license)}, ${money(o.amount)}</h3>
+        <p class="meta">Buyer: ${esc(o.buyerName)}, ${esc(o.buyerEmail)}</p>
+        <p class="meta">Paid by ${esc(o.method)}. Code <strong>${esc(o.paymentCode)}</strong>. ${o.kind === 'auction' ? 'Live bid.' : ''}</p>
+      </div>
+      <div class="actions">
+        <button class="btn primary" type="button" data-confirm="${esc(o.ref)}">Confirm and release</button>
+        <button class="btn" type="button" data-reject="${esc(o.ref)}">Not received</button>
+      </div>
+    </article>`).join('') : '<p class="empty">No payments are waiting for confirmation.</p>';
+}
+
+function renderSales(list) {
+  $('salesList').innerHTML = list.length ? `<table>
+    <thead><tr><th>Released</th><th>Beat</th><th>License</th><th class="num">Paid</th><th class="num">Credit used</th></tr></thead>
+    <tbody>${list.map(s => `<tr><td>${day(s.releasedAt)}</td><td>${esc(s.beat)}</td><td>${esc(s.license)}</td><td class="num">${money(s.amount)}</td><td class="num">${s.fee ? money(s.fee) : 'Free (founder)'}</td></tr>`).join('')}</tbody>
+  </table>` : '<p class="empty">No released sales yet.</p>';
+}
+
+function renderBeats(list) {
+  beatsCache = list;
+  $('beatList').innerHTML = list.length ? list.map(b => `
+    <article class="row">
+      <div><h3>${esc(b.title)}</h3><p class="meta">${esc(b.genre)} ${b.bpm ? b.bpm + ' BPM' : ''} ${esc(b.key)}</p>
+      <p class="meta">${b.hasFile ? 'Full file link set' : 'No full file link'}</p></div>
+      <div class="prices">${b.licenses.map(l => `${esc(l.name)} ${money(l.price)}${l.hasPdf && l.active ? '' : ' (not for sale yet)'}`).join('<br>')}</div>
+    </article>`).join('') : '<p class="empty">No beats yet. Add your first one below.</p>';
+}
+
+function renderLicenseBeatOptions() {
+  const sel = $('licBeat');
+  const keep = sel.value;
+  sel.innerHTML = beatsCache.length ? beatsCache.map(b => `<option value="${esc(b.id)}">${esc(b.title)}</option>`).join('') : '<option value="">Add a beat first</option>';
+  if (beatsCache.some(b => b.id === keep)) sel.value = keep;
+  showLicenses();
+}
+
+function showLicenses() {
+  const b = beatsCache.find(x => x.id === $('licBeat').value);
+  $('licList').innerHTML = !b ? '<p class="empty">Add a beat to manage its licenses.</p>'
+    : (b.licenses.length ? b.licenses.map(l => `
+      <article class="row">
+        <div>
+          <h3>${esc(l.name)}, ${money(l.price)}</h3>
+          <p class="meta">${esc(l.description || 'No description yet.')}</p>
+          <p class="meta">${l.hasPdf ? 'PDF: ' + esc(l.pdfName) : 'No PDF yet. Not for sale until you upload one.'}${l.active ? '' : ' Off.'}</p>
+        </div>
+        <div class="actions">
+          <button class="btn" type="button" data-edit="${esc(l.id)}">Edit</button>
+          ${l.active ? `<button class="btn" type="button" data-off="${esc(l.id)}">Turn off</button>` : ''}
+        </div>
+      </article>`).join('') : '<p class="empty">This beat has no licenses yet.</p>');
+}
+
+function auctionLine(a) {
+  if (a.status === 'open') return `Open. ${a.bidCount} ${a.bidCount === 1 ? 'bid' : 'bids'}, highest ${a.highest != null ? money(a.highest) : 'not bid yet'}. Closes at midnight, Nairobi time.`;
+  if (a.status === 'pending-payment') return `Closed. The top bidder has a payment window. ${a.bidCount} bids.`;
+  if (a.status === 'sold') return `Sold to ${esc(a.winner)} for ${money(a.winningAmount)}.`;
+  return a.bidCount ? 'Closed. No winner paid.' : 'Closed with no bids.';
+}
+
+function renderAuctions(list) {
+  $('auctionList').innerHTML = list.length ? list.map(a => `
+    <article class="row">
+      <div><h3>${esc(a.beatTitle)}</h3><p class="meta">${auctionLine(a)}</p></div>
+      <div class="prices">Opening bid ${money(a.startBid)}</div>
+    </article>`).join('') : '<p class="empty">No live bids yet.</p>';
+}
+
+function renderPayments(list) {
+  $('payList').innerHTML = list.length ? list.map(x => `
+    <article class="row">
+      <div><h3>${x.kind === 'activation' ? 'Activation' : x.credits + ' credits'}, ${money(x.amountKES)}</h3>
+      <p class="meta">Code ${esc(x.mpesaCode)}, ${day(x.createdAt)}</p></div>
+      <div class="prices">${x.status === 'approved' ? 'Approved' : x.status === 'rejected' ? 'Rejected' : 'Waiting for approval'}</div>
+    </article>`).join('') : '<p class="empty">No platform payments reported yet.</p>';
+}
+
+function resetLicenseForm() {
+  $('licId').value = '';
+  $('licName').value = '';
+  $('licPrice').value = '';
+  $('licDesc').value = '';
+  $('licPdf').value = '';
+}
+
+function readBase64(file) {
+  if (file.size > 4 * 1024 * 1024) return Promise.reject(new Error('The PDF is larger than 4 MB. Save a smaller copy and try again.'));
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(',')[1]);
+    reader.onerror = () => reject(new Error('Could not read that file. Try another PDF.'));
+    reader.readAsDataURL(file);
+  });
+}
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  say($('loginMsg'), 'Sending…');
+  await call('login', { method: 'POST', body: { email: e.currentTarget.elements.namedItem('email').value.trim() }, auth: false });
+  say($('loginMsg'), 'If that email belongs to a producer, a sign-in link is on its way. Check your inbox.');
+});
+
+$('activateForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const r = await call('submit-platform-payment', { method: 'POST', body: { kind: 'activation', mpesaCode: e.currentTarget.elements.namedItem('code').value } });
+  say($('activateMsg'), r.ok ? 'Code received. We check it against the M-Pesa statement, then your account is activated.' : (r.data.error || 'Could not send the code.'), !r.ok);
+  if (r.ok) { e.currentTarget.reset(); await loadMe(); }
+});
+
+$('topupForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.currentTarget;
+  const r = await call('submit-platform-payment', { method: 'POST', body: { kind: 'credits', amountKES: Number(f.elements.namedItem('amount').value), mpesaCode: f.elements.namedItem('code').value } });
+  say($('topupMsg'), r.ok ? 'Top-up code received. Credits are added once we approve it.' : (r.data.error || 'Could not send the code.'), !r.ok);
+  if (r.ok) { f.reset(); await loadMe(); }
+});
+
+$('payForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.currentTarget;
+  const g = n => f.elements.namedItem(n).value.trim();
+  const r = await call('save-payment-settings', { method: 'POST', body: { mpesaKind: g('mpesaKind'), mpesaNumber: g('mpesaNumber'), mpesaAccount: g('mpesaAccount'), mpesaName: g('mpesaName'), paypalMe: g('paypalMe'), cardLink: g('cardLink') } });
+  say($('payMsg'), r.ok ? 'Saved. Artists will see these payment details.' : (r.data.error || 'Could not save.'), !r.ok);
+  if (r.ok) await loadMe();
+});
+
+$('pendingList').addEventListener('click', async e => {
+  const c = e.target.closest('[data-confirm]');
+  const x = e.target.closest('[data-reject]');
+  if (!c && !x) return;
+  const r = c
+    ? await call('confirm-order', { method: 'POST', body: { orderRef: c.dataset.confirm } })
+    : await call('reject-order', { method: 'POST', body: { orderRef: x.dataset.reject, reason: 'not received' } });
+  say($('ordersMsg'), r.ok ? (c ? 'Released. The artist has their download link.' : 'Marked as not received. The artist has been emailed.')
+    : (r.data.error || 'Could not update this order.'), !r.ok);
+  await loadMe();
+});
+
+$('beatForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.currentTarget;
+  const v = n => f.elements.namedItem(n).value.trim();
+  const licenses = [];
+  if (v('lease')) licenses.push({ id: 'lease', name: 'Lease', price: Number(v('lease')) });
+  if (v('purchase')) licenses.push({ id: 'purchase', name: 'Purchase', price: Number(v('purchase')) });
+  const r = await call('my-beat', { method: 'POST', body: {
+    title: v('title'), genre: v('genre'), bpm: v('bpm'), key: v('key'), mood: v('mood'),
+    tags: v('tags').split(',').map(t => t.trim()).filter(Boolean),
+    cover: v('cover'), preview: v('preview'), downloadUrl: v('downloadUrl'), licenses,
+    auction: v('auctionStart') ? { startBid: v('auctionStart'), increment: v('auctionStep') || '50', endDate: v('auctionDate'), wavUrl: v('auctionWav') } : null
+  } });
+  say($('beatMsg'), r.ok ? 'Beat added. Now upload a PDF for each license below, so it can be sold.' : (r.data.error || 'Could not save the beat.'), !r.ok);
+  if (r.ok) { f.reset(); await loadMe(); }
+});
+
+$('licBeat').addEventListener('change', () => { resetLicenseForm(); showLicenses(); });
+
+$('licNew').addEventListener('click', () => { resetLicenseForm(); say($('licMsg'), ''); });
+
+$('licList').addEventListener('click', async e => {
+  const b = beatsCache.find(x => x.id === $('licBeat').value);
+  if (!b) return;
+  const edit = e.target.closest('[data-edit]');
+  const off = e.target.closest('[data-off]');
+  if (edit) {
+    const l = b.licenses.find(x => x.id === edit.dataset.edit);
+    if (!l) return;
+    $('licId').value = l.id;
+    $('licName').value = l.name;
+    $('licPrice').value = l.price;
+    $('licDesc').value = l.description || '';
+    $('licPdf').value = '';
+    say($('licMsg'), `Editing ${l.name}. Choose a PDF only if you are replacing it.`);
+  }
+  if (off) {
+    const r = await call('remove-license', { method: 'POST', body: { beatId: b.id, licenseId: off.dataset.off } });
+    say($('licMsg'), r.ok ? 'License turned off. Buyers can no longer choose it.' : (r.data.error || 'The license was not changed.'), !r.ok);
+    if (r.ok) await loadMe();
+  }
+});
+
+$('licForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const beatId = $('licBeat').value;
+  if (!beatId) { say($('licMsg'), 'Add a beat first.', true); return; }
+  const file = $('licPdf').files[0];
+  say($('licMsg'), 'Saving…');
+  try {
+    const pdf = file ? await readBase64(file) : '';
+    const r = await call('save-license', { method: 'POST', body: {
+      beatId, licenseId: $('licId').value, name: $('licName').value.trim(), price: Number($('licPrice').value),
+      description: $('licDesc').value.trim(), pdf, pdfName: file ? file.name : ''
+    } });
+    say($('licMsg'), r.ok ? 'License saved.' : (r.data.error || 'The license was not saved.'), !r.ok);
+    if (r.ok) { resetLicenseForm(); await loadMe(); }
+  } catch (err) {
+    say($('licMsg'), err.message || 'The license was not saved.', true);
+  }
+});
+
+$('signout').addEventListener('click', () => { localStorage.removeItem(KEY); show('signin'); });
+
+(async function init() {
+  const token = new URLSearchParams(location.search).get('token');
+  if (token) {
+    if (await exchange(token)) await loadMe();
+    else show('signin');
+    return;
+  }
+  if (session()) await loadMe();
+  else show('signin');
+})();
+</script>
+</body>
+</html>
