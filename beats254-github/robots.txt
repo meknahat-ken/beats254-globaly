@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://meknahat-ken.github.io/beats254-global/sitemap.xml
